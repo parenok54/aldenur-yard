@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aldenur Yard</title>
+<meta name="claude:search" content="Interactive 3D website of a fictional residential quarter with three apartment houses. Visitors scroll through the facade, courtyard, ground-floor shops, driveway and an exploded view of the underground car park, switch construction stages and day or evening, and look inside furnished apartments room by room. English and Russian. Real estate developer landing page concept.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Walk through a fictional residential quarter in 3D: facades, roofs, courtyard, underground parking and furnished flats.">
+<meta property="og:title" content="Aldenur Yard"><meta property="og:type" content="website"><meta property="og:url" content="https://parenok54.github.io/aldenur-yard/"><meta property="og:image" content="https://parenok54.github.io/aldenur-yard/docs/hero.jpg"><meta property="og:description" content="A fictional residential quarter you can build, light and walk into, right in the browser."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1a18'/%3E%3Cpath d='M6 12h5v14H6zM13.500 5h5v21h-5zM21 16h5v10h-5z' fill='%23f2ede4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tenor-sans@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/golos-text@5.3.1/index.css">
+<style>
+/* Модель во весь экран, текст лежит прямо на ней. Тёмная хвоя, светлый камень и один тёплый акцент: свет в окне */
+:root{color-scheme:dark;--ink:#0c1a18;--stone:#f2ede4;--soft:rgba(242,237,228,.86);--line:rgba(242,237,228,.24);--warm:#f0a56a;--gut:clamp(20px,4.4vw,76px);--disp:'Tenor Sans','Optima','Candara',sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--stone);font:400 17px/1.6 'Golos Text Variable',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}a{color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;height:84px;z-index:10;display:flex;align-items:center;gap:clamp(16px,2.6vw,42px);padding:0 var(--gut);transition:background .4s}
+nav.solid{background:var(--ink)}
+.logo{display:flex;align-items:flex-end;gap:13px;margin-right:auto;text-decoration:none;font:400 27px/1 var(--disp)}.logo svg{height:28px;width:26px;fill:currentColor}
+nav a:not(.logo){text-decoration:none;font-size:15.5px;padding:12px 0;color:var(--soft);transition:color .25s}nav a:not(.logo):hover,nav a.on{color:var(--stone)}nav a.on{box-shadow:0 1px 0 var(--warm)}
+#lang{font-size:15.5px;color:var(--soft);padding:0 4px}#lang:hover{color:var(--stone)}
+#tour{position:relative}
+#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#2a3b3e}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,17,17,.6),rgba(14,17,17,.48) 16%,rgba(14,17,17,.2) 28%,rgba(14,17,17,0) 38%),linear-gradient(rgba(14,17,17,.5),rgba(14,17,17,0) 120px)}
+.pn,nav:not(.solid){text-shadow:0 0 2px rgba(10,13,13,.55),0 1px 14px rgba(10,13,13,.75)}
+#load{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;transition:opacity .8s}#load::after{content:"";position:absolute;inset:0;background:var(--warm);transform-origin:0 0;transform:scaleX(var(--p,0));transition:transform .3s}#load::before{content:"";position:absolute;inset:-100vh 0 0;background:#13211f;transition:opacity 1.6s;opacity:1;z-index:-1}#load.done{opacity:0}#load.done::before{opacity:0}
+#bar{position:absolute;right:var(--gut);bottom:34px;display:flex;gap:28px;z-index:4}
+.seg{display:flex;gap:2px;background:rgba(9,21,19,.78);padding:4px}.seg button{padding:0 16px;font-size:14.5px;white-space:nowrap;color:var(--soft);transition:color .25s,background .25s}.seg button:hover{color:var(--stone)}.seg button[aria-pressed=true]{background:var(--stone);color:var(--ink)}
+#rail{position:absolute;right:calc(var(--gut)*.36);top:50%;transform:translateY(-50%);display:grid;gap:2px;z-index:4}#rail a{display:block;width:26px;height:22px;position:relative}#rail a::after{content:"";position:absolute;right:0;top:10px;height:1.5px;width:11px;background:var(--stone);opacity:.6;transition:width .3s,opacity .3s}#rail a:hover::after{width:18px;opacity:1}#rail a.on::after{width:26px;opacity:1;background:var(--warm)}
+#chs{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.ch{height:170vh;padding:0 var(--gut)}.ch:last-child{height:155vh}
+.pn{pointer-events:auto;position:sticky;top:calc(84px + 9vh);width:min(430px,100%);transition:opacity .45s}.pn.off{opacity:0;pointer-events:none}
+.pn h1{font-size:clamp(46px,5.3vw,86px)}#top .pn{width:min(620px,100%)}#top p{max-width:430px}.pn h2{font-size:clamp(38px,3.7vw,60px)}.pn p{margin-top:24px;font-size:18px;color:var(--stone)}.pn p.s{font-size:15px;color:var(--soft);margin-top:18px}
+.pn ul{list-style:none;margin:30px 0 0;padding:0}
+.pick li{border-top:1px solid var(--line)}.pick li:last-child{border-bottom:1px solid var(--line)}
+.pick button{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;align-content:center;padding:13px 0;color:var(--soft);transition:color .25s}
+.pick button:hover{color:var(--stone)}.pick b{font:400 22px/1.25 var(--disp)}.pick span{font-size:14.5px}
+.pick [aria-pressed=true]{color:var(--warm)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 0}dl div{display:flex;flex-direction:column-reverse;border-top:1px solid var(--line);padding-top:14px;justify-content:flex-end}dt{font-size:14.5px;color:var(--soft);line-height:1.35;margin-top:8px}dd{margin:0;font:400 46px/1 var(--disp)}
+#plan{width:100%;display:block;margin-top:22px;max-height:min(220px,24vh)}#plan rect{fill:rgba(242,237,228,.07);transition:fill .25s}#plan g{cursor:pointer}#plan g:hover rect{fill:rgba(242,237,228,.2)}#plan rect.sel{fill:rgba(240,165,106,.42)}#plan g:focus-visible{outline:none}#plan g:focus-visible rect{fill:rgba(240,165,106,.42)}#plan .f{fill:none;stroke:rgba(242,237,228,.45);stroke-width:1;pointer-events:none}#plan path{pointer-events:none}
+#views{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}#views button{font-size:15px;padding:0;color:var(--soft);border-bottom:1px solid transparent;min-height:40px}#views button:hover{color:var(--stone)}#views button[aria-pressed=true]{color:var(--warm)}
+#homes .pn{top:calc(84px + 3vh)}#homes h2{font-size:clamp(34px,3.1vw,48px)}#homes .pick{margin-top:20px}#homes .pick button{padding:7px 0}#homes .pick b{font-size:20px}
+@media(min-width:861px){#homes .pn::before,#shops .pn::before,#roofs .pn::before{content:"";position:absolute;inset:-18px -22px;z-index:-1;background:rgba(14,17,17,.56)}}
+@media(max-width:860px){nav{height:64px}nav a:not(.logo),#rail{display:none}.logo{font-size:24px}.logo svg{height:24px;width:22px}
+#shade{background:linear-gradient(0deg,rgba(14,17,17,.8),rgba(14,17,17,.68) 32%,rgba(14,17,17,.4) 44%,rgba(14,17,17,0) 54%),linear-gradient(rgba(14,17,17,.5),rgba(14,17,17,0) 110px)}
+.pn{top:calc(100svh - 350px)!important}.pn h1{font-size:42px}.pn h2,#homes h2{font-size:32px}.pn p{margin-top:12px;font-size:16.5px;line-height:1.45}.pn p.s{margin-top:10px}.pn ul{margin-top:14px}.pick button{padding:7px 0}.pick b{font-size:19px}
+dl{margin-top:18px}dd{font-size:34px}#homes .pn{top:calc(100svh - 402px)!important}#homes h2{font-size:26px}#homes .pick{margin-top:8px}#homes .pick button{padding:1px 0}#homes .pick b{font-size:18px}#plan{max-height:96px;margin-top:10px}#views{flex-wrap:nowrap;overflow-x:auto;gap:18px;margin-top:4px}#views button{flex:none}
+.ch{padding-top:calc(100svh - 350px)}.ch:nth-child(n+2){padding-top:60vh}
+#bar{left:var(--gut);right:auto;bottom:auto;top:66px;flex-direction:column;gap:6px;align-items:flex-start}.seg button{padding:0 11px;font-size:13.5px;min-height:40px}.seg{padding:3px}}
+</style>
+<nav id="nav"><a class="logo" href="#top" aria-label="Aldenur"><svg viewBox="0 0 26 28" aria-hidden="true"><path d="M0 10h6v18H0zM10 0h6v28h-6zM20 16h6v12h-6z"/></svg>Aldenur</a><a href="#roofs" data-t="nRoof">Roofs</a><a href="#yard" data-t="nYard">Courtyard</a><a href="#shops" data-t="nShops">Shops</a><a href="#parking" data-t="nPark">Parking</a><a href="#homes" data-t="nHomes">Homes</a><button id="lang" aria-label="Switch language">RU</button></nav>
+<main id="tour">
+<div id="view"><canvas id="gl" role="img" aria-label="Interactive 3D model of the Aldenur Yard quarter"></canvas><div id="shade"></div><div id="load"></div><div id="rail" aria-hidden="true"></div>
+<div id="bar"><div class="seg" id="stage" role="group" aria-label="Construction stage"><button data-v="0" data-t="s0">Frame</button><button data-v="1" data-t="s1">No windows</button><button data-v="2" data-t="s2" aria-pressed="true">With windows</button></div>
+<div class="seg" id="tod" role="group" aria-label="Time of day"><button data-v="0" data-t="day">Day</button><button data-v="1" data-t="sun" aria-pressed="true">Sunset</button><button data-v="2" data-t="eve">Night</button></div></div></div>
+<div id="chs">
+<section class="ch" id="top"><div class="pn"><h1 data-t="h0">Three houses around one courtyard</h1><p data-t="p0">Aldenur Yard has 14, 9 and 6 floors of homes, shops along the street and most of its cars below ground.</p><p class="s" data-t="d0">Scroll for the tour. Drag the model to turn it.</p></div></section>
+<section class="ch" id="facade"><div class="pn"><h2 data-t="h1">See how the house is put together</h2><p data-t="p1">Switch between the bare concrete frame, brick walls with open window holes, and the finished facade with glazing and balconies.</p><p class="s" data-t="d1">The buttons are on the model.</p></div></section>
+<section class="ch" id="roofs"><div class="pn"><h2 data-t="h7">Every roof has a job</h2><ul class="pick" id="rfs"></ul></div></section>
+<section class="ch" id="yard"><div class="pn"><h2 data-t="h2">A courtyard without cars</h2><p data-t="p2">Lawns, a playground with a slide and swings, a small sports court and benches under the trees. Every lobby opens onto it.</p></div></section>
+<section class="ch" id="shops"><div class="pn"><h2 data-t="h3">Daily errands on the ground floor</h2><ul class="pick" id="ten"></ul></div></section>
+<section class="ch" id="entry"><div class="pn"><h2 data-t="h4">One driveway, two ways to park</h2><p data-t="p4">Cars turn in from the street, pass the barrier and either stop at the guest bays or take the ramp down. The road stays outside the courtyard.</p></div></section>
+<section class="ch" id="parking"><div class="pn"><h2 data-t="h5">The car park under the yard</h2><p data-t="p5">The quarter lifts up to show the level below: bays, columns, driving lanes and lifts that go straight up to the homes.</p><dl><div><dt data-t="k1">bays underground</dt><dd id="nU"></dd></div><div><dt data-t="k2">guest bays outside</dt><dd id="nG"></dd></div><div><dt data-t="k3">bays with charging</dt><dd id="nE"></dd></div></dl></div></section>
+<section class="ch" id="homes"><div class="pn"><h2 data-t="h6">Step inside a flat</h2><ul class="pick" id="apt"></ul><svg id="plan" aria-label="Apartment plan"></svg><div id="views" role="group" aria-label="View"></div></div></section>
+</div></main>
+
+<style>
+footer{position:relative;z-index:2;background:var(--ink);padding:clamp(70px,10vw,150px) var(--gut) 40px;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(40px,6.4vw,104px);max-width:12em}
+#elev{display:block;width:100%;height:auto;margin:clamp(40px,7vw,100px) 0 0;color:var(--stone)}#elev text{font:15px 'Golos Text Variable',system-ui,sans-serif;fill:var(--soft)}
+.ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 5vw;margin-top:clamp(40px,5vw,76px)}.ft div{border-top:1px solid var(--line);padding-top:22px}.ft h3{font-size:27px;margin-bottom:12px}.ft p{color:var(--soft)}
+.nt{margin-top:clamp(50px,7vw,100px);font-size:15px;max-width:78ch;color:var(--soft)}
+@media(max-width:760px){.ft{grid-template-columns:1fr}#elev text{font-size:26px}}
+</style>
+<footer><h2 data-t="f0">Homes above, shops below, parking under the yard</h2>
+<svg id="elev" role="img" aria-label="Street elevation of the three houses"></svg>
+<div class="ft"><div><h3 data-t="f1">Structure</h3><p data-t="f2">Reinforced concrete columns every 8 m and a window every 4 m. Room walls meet the facade only between windows.</p></div><div><h3 data-t="f3">Ground floor</h3><p data-t="f4">4.8 m high, with glass shopfronts on the street and lobbies on the courtyard.</p></div><div><h3 data-t="f5">Site</h3><p data-t="f6">90 by 70 metres, with one car entrance and a pedestrian way in from the street.</p></div></div>
+<p class="nt"><span data-t="f7">Aldenur is a fictional developer. This site is a portfolio concept: the houses, shops and flats do not exist and nothing is for sale.</span> <a href="https://github.com/parenok54">github.com/parenok54</a></p></footer>
+
+<script src="flats.js"></script>
+<script>
+const RU={nRoof:'Крыши',h7:'У каждой крыши своя задача',nYard:'Двор',nShops:'Магазины',nPark:'Парковка',nHomes:'Квартиры',s0:'Каркас',s1:'Без окон',s2:'С окнами',day:'День',sun:'Закат',eve:'Ночь',
+h0:'Три дома вокруг одного двора',p0:'В квартале Aldenur Yard дома на 14, 9 и 6 этажей, магазины вдоль улицы и почти все машины под землёй.',d0:'Прокручивайте, чтобы пройти по кварталу. Модель можно вращать.',
+h1:'Посмотрите, как устроен дом',p1:'Переключайте стадии: голый бетонный каркас, кирпичные стены с пустыми проёмами и готовый фасад с окнами и балконами.',d1:'Кнопки находятся на модели.',
+h2:'Двор без машин',p2:'Газоны, детская площадка с горкой и качелями, небольшая спортплощадка и скамейки под деревьями. Все подъезды выходят во двор.',
+h3:'Всё нужное на первых этажах',h4:'Один въезд, две парковки',p4:'Машины заезжают с улицы, проходят шлагбаум и встают на гостевые места или спускаются по рампе. Дорога остаётся за пределами двора.',
+h5:'Паркинг под двором',p5:'Квартал поднимается и открывает нижний уровень: места, колонны, проезды и лифты прямо к квартирам.',k1:'мест под землёй',k2:'гостевых мест снаружи',k3:'мест с зарядкой',
+h6:'Загляните в квартиру',f0:'Квартиры наверху, магазины внизу, паркинг под двором',f1:'Конструкция',f2:'Железобетонные колонны через 8 м, окна через 4 м. Стены комнат подходят к фасаду только между окнами.',f3:'Первый этаж',f4:'Высота 4,8 м, стеклянные витрины на улицу и подъезды во двор.',f5:'Участок',f6:'90 на 70 метров, один въезд для машин и отдельный пешеходный вход с улицы.',
+f7:'Aldenur — вымышленный застройщик. Это концепт для портфолио: домов, магазинов и квартир не существует, ничего не продаётся.'};
+const $=i=>document.getElementById(i),EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+/* Крыши: описание и камера */
+const ROOFS=[{n:['Solar and ventilation','Солнечные панели'],d:['North house','Северный дом'],c:[[-31,60,6],[-6,45,-25]]},{n:['Water and sun deck','Баки и лежаки'],d:['West house','Западный дом'],c:[[-12,43,33],[-36,29,8]]},{n:['Residents’ garden','Сад для жителей'],d:['South house','Южный дом'],c:[[3,33,46],[18,19.5,22]]}];
+/* Арендаторы: камера [откуда, куда] */
+const TEN=[{n:['Bazar Market','Маркет Bazar'],d:['South house','Южный дом'],c:[[4,4.6,52],[10,3.2,30]]},{n:['Örük Café','Кафе Örük'],d:['Terrace outside','Есть терраса'],c:[[34,4.8,50],[25,2.6,31]]},{n:['Pharmacy','Аптека'],d:['West house','Западный дом'],c:[[-38,4.4,51],[-36,3.2,30]]},{n:['Gym','Спортзал'],d:['Entrance from the yard side','Вход со двора'],c:[[-13.5,3.8,22.5],[-28,3,20.5]]}];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let L=/^ru|^ky/.test(navigator.language)?1:0,ten=0,rf=0,apt=2,view=0,stage=2,tod=1;
+function text(){document.documentElement.lang=L?'ru':'en';$('lang').textContent=L?'EN':'RU';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=(L?RU:EN)[e.dataset.t]);
+ const li=(a,c)=>a.map((o,i)=>`<li><button data-i="${i}" aria-pressed="${i===c}"><b>${o.n[L]}</b><span>${o.d[L]}</span></button></li>`).join('');$('ten').innerHTML=li(TEN,ten);$('rfs').innerHTML=li(ROOFS,rf);$('apt').innerHTML=li(FLATS,apt);
+ plan()}
+/* План рисуется из тех же данных, что и 3D: комнаты, мебель, проёмы */
+function plan(){const F=FLATS[apt],k=Math.min(340/F.w,40),W=F.w*k,H=DEP*k,s=n=>(n*k).toFixed(1),ln=(x1,y1,x2,y2,c,w)=>`<path d="M${s(x1)} ${s(y1)}L${s(x2)} ${s(y2)}" stroke="${c}" stroke-width="${w}" fill="none"/>`,ink='#f2ede4';
+ $('plan').setAttribute('viewBox',`-4 -4 ${W+8} ${H+9}`);
+ $('plan').innerHTML=F.r.map((R,i)=>{const [x,y,w,d]=R.q;return`<g tabindex="0" role="button" data-r="${i}" aria-label="${R.n[L]}"><rect x="${s(x)}" y="${s(y)}" width="${s(w)}" height="${s(d)}" class="${view==i+2?'sel':''}"/></g>`}).join('')+
+ F.i.map(([t,x,y,w,d])=>`<rect class="f" x="${s(x)}" y="${s(y)}" width="${s(w)}" height="${s(d)}"/>`).join('')+
+ ln(0,0,F.w,0,ink,4)+ln(0,DEP,F.w,DEP,ink,4)+ln(0,0,0,DEP,ink,4)+ln(F.w,0,F.w,DEP,ink,4)+F.v.map(([x,a,b])=>ln(x,a,x,b,ink,2.5)).join('')+F.o.map(([a,b,y])=>ln(a,y,b,y,ink,2.5)).join('')+
+ F.v.filter(v=>v[3]!==undefined).map(v=>ln(v[0],v[3],v[0],v[3]+.85,'#0f201e',4)).join('')+F.o.flatMap(o=>o.slice(3).map(q=>ln(q,o[2],q+.85,o[2],'#0f201e',4))).join('')+ln(F.e,0,F.e+.9,0,'#0f201e',5)+
+ Array.from({length:F.w/4},(_,i)=>ln(i*4+.8,DEP,i*4+3.2,DEP,'#f0a56a',5)).join('');
+ $('views').innerHTML=[[0,L?'В доме':'In the house'],[1,L?'Вся квартира':'Whole flat'],...F.r.map((R,i)=>[i+2,R.n[L]])].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==view}">${n}</button>`).join('');const c=$('views').querySelector('[aria-pressed=true]');$('views').scrollLeft=c.offsetLeft-$('views').offsetLeft-60}
+text();$('lang').onclick=()=>{L=1-L;text()};
+$('rfs').onclick=e=>{const b=e.target.closest('button');if(b){rf=+b.dataset.i;text();$('rfs').querySelectorAll('button')[rf].focus({preventScroll:true})}};
+$('ten').onclick=e=>{const b=e.target.closest('button');if(b){ten=+b.dataset.i;text();$('ten').querySelectorAll('button')[ten].focus({preventScroll:true})}};
+$('apt').onclick=e=>{const b=e.target.closest('button');if(b){apt=+b.dataset.i;view=1;glaze();text();$('apt').querySelectorAll('button')[apt].focus({preventScroll:true})}};
+/* квартиру показываем только в готовом доме */
+function glaze(){if(view&&stage<2)$('stage').lastElementChild.click()}
+$('views').onclick=e=>{const b=e.target.closest('button');if(b){view=+b.dataset.v;glaze();plan();$('views').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+const go=e=>{const g=e.target.closest('[data-r]');if(g&&(e.type=='click'||e.key=='Enter'||e.key==' ')){e.preventDefault();view=+g.dataset.r+2;glaze();plan()}};$('plan').onclick=go;$('plan').onkeydown=go;
+for(const id of['stage','tod'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;id=='stage'?stage=+b.dataset.v:tod=+b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+</script>
+<script>
+/* Рейка глав, шапка, чертёж уличного фасада (этажи и окна по данным модели) */
+{const ch=[...document.querySelectorAll('.ch')];$('rail').innerHTML=ch.map(c=>`<a href="#${c.id}" tabindex="-1"></a>`).join('');
+const seen=()=>{const y=scrollY+innerHeight*.45,b=$('chs').offsetTop;let k=0;ch.forEach((c,i)=>{if(y>=c.offsetTop+b)k=i});ch.forEach((c,i)=>{const p=c.firstElementChild;p.classList.toggle('off',i!==k);p.inert=i!==k;$('rail').children[i].classList.toggle('on',i===k)});$('nav').classList.toggle('solid',scrollY>$('tour').offsetHeight-innerHeight*.6)};addEventListener('scroll',seen,{passive:true});addEventListener('resize',seen);seen();
+const G=4.8,F=3.1,k=11,B=560,X=x=>(x+50)*k,Y=y=>B-y*k,L=(a,b,c,d,o=.8)=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" stroke="currentColor" stroke-opacity="${o}"/>`,R=(x,y,w,h,o=.8,f='none')=>`<rect x="${X(x)}" y="${Y(y+h)}" width="${w*k}" height="${h*k}" stroke="currentColor" stroke-opacity="${o}" fill="${f}"/>`;
+const H=(x,w,f,shop,o)=>{const t=G+(f-1)*F;let s=R(x,0,w,t+1.1,o,'#0c1a18')+L(x,G,x+w,G,o);for(let i=0;i<w/4;i++){for(let j=1;j<f;j++){const y=G+(j-1)*F+.8;s+=R(x+i*4+.8,y,2.4,1.95,o*.75)+L(x+i*4+2,y,x+i*4+2,y+1.95,o*.5)}if(shop)s+=R(x+i*4+.2,.2,3.6,3.7,o)}return s},D=(x,t,n)=>L(x-1.6,0,x-1.6,t,.4)+L(x-2.2,0,x-1,0,.4)+L(x-2.2,t,x-1,t,.4)+`<text x="${X(x)-26}" y="${Y(t/2)}" text-anchor="middle" transform="rotate(-90 ${X(x)-26} ${Y(t/2)})">${n}</text>`;
+$('elev').setAttribute('viewBox','0 0 1010 600');$('elev').innerHTML=H(-32,64,14,0,.42)+H(-44,16,9,1,.95)+H(2,32,6,1,.95)+L(-50,0,41.8,0,1)+D(-44,29.6,'29.6 m')+D(2,20.3,'20.3 m')+L(35.6,45.1,38,45.1,.4)+L(36.8,0,36.8,45.1,.4)+`<text x="${X(36.8)+22}" y="${Y(24)}" text-anchor="middle" transform="rotate(-90 ${X(36.8)+22} ${Y(24)})">45.1 m</text>`}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","n8ao":"https://cdn.jsdelivr.net/npm/n8ao@1.8.3/dist/N8AO.js","postprocessing":"https://cdn.jsdelivr.net/npm/postprocessing@6.36.0/build/index.js"}}</script>
+<script type="module" src="quarter.js"></script>
+</body></html>
