@@ -84,7 +84,7 @@ footer h2{font-size:clamp(40px,6.4vw,104px);max-width:12em}
 <div class="ft"><div><h3 data-t="f1">Structure</h3><p data-t="f2">Reinforced concrete columns every 8 m and a window every 4 m. Room walls meet the facade only between windows.</p></div><div><h3 data-t="f3">Ground floor</h3><p data-t="f4">4.8 m high, with glass shopfronts on the street and lobbies on the courtyard.</p></div><div><h3 data-t="f5">Site</h3><p data-t="f6">90 by 70 metres, with one car entrance and a pedestrian way in from the street.</p></div></div>
 <p class="nt"><span data-t="f7">Aldenur is a fictional developer. This site is a portfolio concept: the houses, shops and flats do not exist and nothing is for sale.</span> <a href="https://github.com/parenok54">github.com/parenok54</a></p></footer>
 
-<script src="flats.js"></script>
+<script src="flats.js?v=3"></script>
 <script>
 const RU={nRoof:'Крыши',h7:'У каждой крыши своя задача',nYard:'Двор',nShops:'Магазины',nPark:'Парковка',nHomes:'Квартиры',s0:'Каркас',s1:'Без окон',s2:'С окнами',day:'День',sun:'Закат',eve:'Ночь',
 h0:'Три дома вокруг одного двора',p0:'В квартале Aldenur Yard дома на 14, 9 и 6 этажей, магазины вдоль улицы и почти все машины под землёй.',d0:'Прокручивайте, чтобы пройти по кварталу. Модель можно вращать.',
@@ -132,5 +132,5 @@ const H=(x,w,f,shop,o)=>{const t=G+(f-1)*F;let s=R(x,0,w,t+1.1,o,'#0c1a18')+L(x,
 $('elev').setAttribute('viewBox','0 0 1010 600');$('elev').innerHTML=H(-32,64,14,0,.42)+H(-44,16,9,1,.95)+H(2,32,6,1,.95)+L(-50,0,41.8,0,1)+D(-44,29.6,'29.6 m')+D(2,20.3,'20.3 m')+L(35.6,45.1,38,45.1,.4)+L(36.8,0,36.8,45.1,.4)+`<text x="${X(36.8)+22}" y="${Y(24)}" text-anchor="middle" transform="rotate(-90 ${X(36.8)+22} ${Y(24)})">45.1 m</text>`}
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","n8ao":"https://cdn.jsdelivr.net/npm/n8ao@1.8.3/dist/N8AO.js","postprocessing":"https://cdn.jsdelivr.net/npm/postprocessing@6.36.0/build/index.js"}}</script>
-<script type="module" src="quarter.js"></script>
+<script type="module" src="quarter.js?v=3"></script>
 </body></html>
